@@ -1,0 +1,24 @@
+class Solution:
+    def longestConsecutive(self, nums: List[int]) -> int:
+        if len(nums) == 0:
+            return 0
+
+        # remove dupliates & sort them    
+        x = set(nums)
+        x_list = sorted(list(x))
+
+        # init counter
+        highest_cnter = 1
+        cnter = 1
+
+        # loop until the second last digit
+        for i in range(len(x_list) -1):
+            # print(x_list[i], f"{'nums'}")
+            # print(cnter, f"{'cnter'}")
+            if x_list[i] == x_list[i + 1] - 1:
+                cnter += 1
+                if cnter > highest_cnter:
+                    highest_cnter = cnter
+            else:
+                cnter = 1
+        return highest_cnter 
